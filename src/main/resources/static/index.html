@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Catálogo de ropa y accesorios de Tienda Y2K.">
+    <title>Tienda Y2K — Ropa y accesorios</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="logo" href="/" aria-label="Tienda Y2K, inicio">TIENDA<span>Y2K</span></a>
+        <nav aria-label="Principal">
+            <a href="#catalogo">Catálogo</a>
+            <button id="open-bag" type="button" class="bag-button">Bolsa <span id="bag-count">0</span></button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <h1 id="hero-title">Ropa<br><em>Y2K</em></h1>
+                <p>Baby tees, denim y accesorios al estilo de los 2000.</p>
+                <a class="button" href="#catalogo">Ver catálogo</a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <span class="orbit"></span>
+                <span class="sparkle sparkle-top">✦</span>
+                <span class="disc"></span>
+                <span class="sparkle sparkle-bottom">✦</span>
+            </div>
+        </section>
+
+        <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+            <div class="catalog-heading">
+                <h2 id="catalog-title">Catálogo</h2>
+                <label class="search">
+                    <span>Buscar prendas</span>
+                    <input id="search" type="search" placeholder="Ej. jeans" autocomplete="off">
+                </label>
+            </div>
+            <div id="filters" class="filters" role="group" aria-label="Categorías">
+                <button type="button" class="filter" aria-pressed="true">Todo</button>
+            </div>
+            <p id="catalog-status" role="status">Cargando catálogo…</p>
+            <div id="products" class="product-grid"></div>
+        </section>
+    </main>
+
+    <footer><strong>TIENDA Y2K</strong><span>Precios en COP</span></footer>
+
+    <dialog id="bag">
+        <div class="bag-heading">
+            <h2>Tu bolsa</h2>
+            <form method="dialog"><button type="submit">Cerrar</button></form>
+        </div>
+        <p>Bolsa de práctica. Los artículos se guardan en este navegador.</p>
+        <ul id="bag-items"></ul>
+        <div class="bag-total">Subtotal <strong id="bag-total"></strong></div>
+    </dialog>
+
+    <template id="product-template">
+        <article class="product-card">
+            <div class="product-media"><span aria-hidden="true">✦</span></div>
+            <div class="product-info">
+                <p class="product-category"></p>
+                <h3></h3>
+                <div class="product-bottom">
+                    <strong class="price"></strong>
+                    <button class="add-button" type="button"></button>
+                </div>
+            </div>
+        </article>
+    </template>
+</body>
+</html>
